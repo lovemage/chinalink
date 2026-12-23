@@ -1,4 +1,5 @@
 import { publishDueScheduledPosts } from './publish-scheduled'
+import { isQuietHours } from './quiet-hours'
 
 const CHECK_INTERVAL_MS = 60_000
 
@@ -16,7 +17,9 @@ export async function startSchedulePublisher() {
     }
   }
 
-  const timer = setInterval(run, CHECK_INTERVAL_MS)
+  const timer = setInterval(() => {
+    if (!isQuietHours(new Date())) void run()
+  }, CHECK_INTERVAL_MS)
   timer.unref?.()
   void run()
 }

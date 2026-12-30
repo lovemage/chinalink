@@ -1,3 +1,4 @@
+import type { PartnerEdits } from '../content/partner-edits'
 import {
   pgTable,
   serial,
@@ -472,6 +473,8 @@ export const siteSettings = pgTable('site_settings', {
   systemPrompt: text('system_prompt'),
   aiAgentPrompt: text('ai_agent_prompt'),
   whatsappUrl: text('whatsapp_url'),
+  /** Admin edits to the partner brands on /supply-chain, keyed by brand. */
+  partnerCases: jsonb('partner_cases').$type<PartnerEdits>(),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 })

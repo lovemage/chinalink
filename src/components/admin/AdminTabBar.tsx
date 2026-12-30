@@ -15,6 +15,7 @@ import {
   Users,
   FolderOpen,
   Settings,
+  Store,
   ExternalLink,
   LogOut,
 } from 'lucide-react'
@@ -29,6 +30,7 @@ const primaryTabs = [
 const moreMenuItems = [
   { label: '儀表板', href: '/admin', icon: LayoutDashboard, exact: true },
   { label: '問題與交流', href: '/admin/questions', icon: MessageCircleQuestion, exact: false },
+  { label: '供應鏈推薦', href: '/admin/partners', icon: Store, exact: false },
   { label: '服務', href: '/admin/services', icon: Briefcase, exact: false },
   { label: '商品', href: '/admin/products', icon: Package, exact: false },
   { label: '會員', href: '/admin/members', icon: Users, exact: false },

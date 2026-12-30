@@ -1,3 +1,4 @@
+import { defaultPartnerCases } from '../content/supply-chain'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { rankDocs, tokenize } from './retrieval'
@@ -27,6 +28,7 @@ test('system prompt keeps the core rules ahead of admin notes', () => {
     adminNotes: '代收驗證碼 380 台幣',
     userMessage: '',
     query: '台灣茶的溯源',
+    partnerCases: defaultPartnerCases,
     context: {
       posts: [
         {

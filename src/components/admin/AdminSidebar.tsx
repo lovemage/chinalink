@@ -12,6 +12,7 @@ import {
   Users,
   FolderOpen,
   Settings,
+  Store,
   ExternalLink,
   LogOut,
 } from 'lucide-react'
@@ -21,6 +22,7 @@ const navItems = [
   { label: '儀表板', href: '/admin', icon: LayoutDashboard, exact: true },
   { label: '文章管理', href: '/admin/posts', icon: FileText, exact: false },
   { label: '問題與交流', href: '/admin/questions', icon: MessageCircleQuestion, exact: false },
+  { label: '供應鏈推薦', href: '/admin/partners', icon: Store, exact: false },
   { label: '服務管理', href: '/admin/services', icon: Briefcase, exact: false },
   { label: '商品管理', href: '/admin/products', icon: Package, exact: false },
   { label: '訂單管理', href: '/admin/orders', icon: ShoppingCart, exact: false },

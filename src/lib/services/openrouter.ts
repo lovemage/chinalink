@@ -1,6 +1,6 @@
 import type { AiChatMessage, AiContextSnapshot, AiPostDoc } from '@/lib/queries/ai-chat'
 import { rankDocs } from '@/lib/ai-chat/retrieval'
-import { partnerCases, sihuiJadeCase } from '@/lib/content/supply-chain'
+import { sihuiJadeCase, type PartnerCase } from '@/lib/content/supply-chain'
 import { getSiteUrl } from '@/lib/posts/constants'
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
@@ -56,6 +56,7 @@ interface OpenRouterInput {
   lineOfficialId?: string
   whatsappUrl?: string
   context: AiContextSnapshot
+  partnerCases: PartnerCase[]
 }
 
 function postLine(post: AiPostDoc): string {
@@ -102,7 +103,7 @@ export function buildSystemPrompt(input: Omit<OpenRouterInput, 'apiKey' | 'model
     input.whatsappUrl ? `WhatsApp：${input.whatsappUrl}` : '',
   ].filter(Boolean)
 
-  const partners = partnerCases.map(
+  const partners = input.partnerCases.map(
     (item) => `・${item.name}（${item.industry}）${item.url}：${item.summary}`,
   )
 

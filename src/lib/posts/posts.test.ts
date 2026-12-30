@@ -8,7 +8,7 @@ import { extractJsonObject, parseAssistantDraft, AssistantFormatError } from './
 import { buildArticleJsonLd, serializeJsonLd } from './structured-data'
 import { markdownToTiptap, parseManuscript } from './markdown'
 import { readdirSync, readFileSync } from 'node:fs'
-import { partnerCases } from '../content/supply-chain'
+import { defaultPartnerCases } from '../content/supply-chain'
 import { ARTICLE_CATEGORY_SLUGS } from './constants'
 
 const doc = (...content: object[]) => ({ type: 'doc', content })
@@ -188,7 +188,7 @@ test('each manuscript is complete, passes the content checks and is tied to a pa
   const dir = new URL('../../../content/supply-chain-articles/', import.meta.url)
   const files = readdirSync(dir).filter((name) => name.endsWith('.md'))
   assert.equal(files.length, 9)
-  const slugs = partnerCases.flatMap((item) => item.articleSlugs)
+  const slugs = defaultPartnerCases.flatMap((item) => item.articleSlugs)
   for (const file of files) {
     const { meta, body } = parseManuscript(readFileSync(new URL(file, dir), 'utf8'))
     const m = meta as Record<string, never>

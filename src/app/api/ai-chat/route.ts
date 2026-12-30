@@ -9,7 +9,7 @@ import {
   pruneMemberAiMessages,
 } from '@/lib/queries/ai-chat'
 import { askOpenRouter, sitePages } from '@/lib/services/openrouter'
-import { partnerCases } from '@/lib/content/supply-chain'
+import { getPartnerCases } from '@/lib/queries/partner-cases'
 import { buildAllowedLinks, sanitizeAssistantLinks } from '@/lib/ai-chat/sanitize'
 import { buildGuestResponseMessages, normalizeGuestHistory } from '@/lib/ai-chat/guest-history'
 
@@ -60,9 +60,10 @@ export async function POST(req: Request) {
   try {
     const isMember = !!session?.user && !!customerId
     const guestHistory = normalizeGuestHistory(body.history, 20)
-    const [history, context] = await Promise.all([
+    const [history, context, partnerCases] = await Promise.all([
       isMember ? getMemberAiMessages(customerId, 20) : Promise.resolve(guestHistory),
       getAiContextSnapshot(),
+      getPartnerCases(),
     ])
 
     const reply = await askOpenRouter({
@@ -75,6 +76,7 @@ export async function POST(req: Request) {
       lineOfficialId: config.lineOfficialId,
       whatsappUrl: config.whatsappUrl,
       context,
+      partnerCases,
     })
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.chinalink.tw'
     const allowedLinks = buildAllowedLinks(
